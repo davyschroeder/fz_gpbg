@@ -102,7 +102,7 @@ typedef struct {
     uint32_t clock; /* play time in 1/600 s */
     uint8_t dir_key, queued;
     bool new_best, new_relic;
-    char toast[36];
+    char toast[64];
     Critter crit[MAX_CRIT];
     int ncrit, trait, step_len, handover;
     /* the boss fight */
@@ -1265,7 +1265,7 @@ static void draw_stars(Game* g, int x, int y, int n, bool big) {
     for(int i = 0; i < 3; i++) spr(g, (big ? SP_STAR : SP_MINISTAR) + (i < n ? 0 : 1), x + i * (big ? 11 : 6), y, false);
 }
 static void draw_time(Game* g, uint32_t clock, int x, int y, bool centre) {
-    char buf[12];
+    char buf[64];
     uint32_t sec = clock / 600;
     snprintf(buf, sizeof(buf), "%u:%02u", (unsigned)(sec / 60), (unsigned)(sec % 60));
     if(centre)
@@ -1370,7 +1370,7 @@ static void draw_board(Game* g) {
             }
 }
 static void draw_hud(Game* g) {
-    char buf[16];
+    char buf[64];
     int world = g->lv / PER_WORLD;
     box(g, HUD_X, 0, HUD_W, H, 0);
     box(g, HUD_X, 0, HUD_W, 9, 1);
@@ -1437,7 +1437,7 @@ static void draw_debug(Game* g) {
     txt(g, "DEBUG", 1, 1, 1, 1);
 }
 static void draw_level_card(Game* g) {
-    char buf[40];
+    char buf[64];
     int world = g->lv / PER_WORLD, stage = g->lv % PER_WORLD + 1;
     if(g->card == 0) { /* the world */
         snprintf(buf, sizeof(buf), "WORLD %d", world + 1);
@@ -1486,7 +1486,7 @@ static void draw_title(Game* g) {
     txt(g, "FLIPPER ZERO", 1, 27, 1, 1);
 }
 static void draw_menu(Game* g) {
-    char buf[24];
+    char buf[64];
     int next = frontier(g);
     bar(g, "GUINEA PIG BOULDER GARDEN", 0);
     for(int i = 0; i < 6; i++) {
@@ -1510,7 +1510,7 @@ static void draw_menu(Game* g) {
     txt(g, buf, 94, 53, 1, 1);
 }
 static void draw_levels(Game* g) {
-    char buf[40];
+    char buf[64];
     int world = g->sel / PER_WORLD;
     snprintf(buf, sizeof(buf), "%d %s", world + 1, world_names[world]);
     bar(g, buf, 0);
@@ -1568,7 +1568,7 @@ static void draw_pigs(Game* g) {
     }
 }
 static void draw_help(Game* g) {
-    char buf[16];
+    char buf[64];
     static const uint8_t icons[4][4] = {
         {SP_L_CARROT, SP_L_LETTUCE, SP_L_WATER, SP_L_BOULDER_GOAL},
         {SP_L_BOULDER, SP_STAR, SP_STAR, SP_STAR},
@@ -1593,7 +1593,7 @@ static void draw_credits(Game* g) {
             spr(g, SP_PIG + pig * 4 + ((g->tick >> 3) & 1), 40, y - 2, false);
             txt(g, pig_names[pig], 54, y, 1, 1);
         } else if(t[0] == '#') { /* a world and its boss */
-            char buf[48];
+            char buf[64];
             int w = t[1] - '0';
             snprintf(buf, sizeof(buf), "%s: %s", world_names[w], boss_names[w]);
             ctxt(g, buf, W / 2, y, 1, 1);
@@ -1602,7 +1602,7 @@ static void draw_credits(Game* g) {
     }
 }
 static void draw_pause(Game* g) {
-    char buf[16];
+    char buf[64];
     box(g, 28, 5, 72, 54, 0);
     frame(g, 28, 5, 72, 54, 1);
     frame(g, 30, 7, 68, 50, 1);
@@ -1614,7 +1614,7 @@ static void draw_pause(Game* g) {
     }
 }
 static void draw_win(Game* g) {
-    char buf[40];
+    char buf[64];
     int world = g->lv / PER_WORLD, shown = (int)g->tick / 8;
     if(g->boss)
         snprintf(buf, sizeof(buf), "%s DEFEATED!", boss_names[world]);
@@ -1642,7 +1642,7 @@ static void draw_win(Game* g) {
     txt(g, "BACK: LEVELS", 76, 57, 1, 1);
 }
 static void draw_rescue(Game* g) {
-    char buf[80];
+    char buf[96];
     int pig = g->card, lift = (int)g->tick < 15 ? 0 : ((int)g->tick - 15) * 2;
     spr(g, SP_PIGBIG + pig, 49, 14 - (lift > 24 && (g->tick % 12) < 4 ? 2 : 0), false);
     if(lift < 24) { /* the cage lifts off */

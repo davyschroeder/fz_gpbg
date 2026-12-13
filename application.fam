@@ -1,0 +1,14 @@
+App(
+    appid="boulder_garden",
+    name="Guinea Pig Boulder Garden",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="gpbg_app",
+    requires=["gui", "storage", "notification"],
+    sources=["gpbg.c"],  # not the PC stand-in for the Flipper API in test/
+    stack_size=8 * 1024,
+    fap_category="Games",
+    fap_icon="gpbg.png",
+    fap_author="Invict Game Studio",
+    fap_version="1.0",
+    fap_description="Eat the vegetables, then push every boulder onto a goal: 72 levels in six worlds, with critters, bosses and five guinea pigs.",
+)
